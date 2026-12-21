@@ -24,11 +24,11 @@ reconstruction gets marked. See step 3.
 ## Step 1 — find what exists, and check the licence
 
 Recordings live in the companion library repository's `sources/<course>/`, as `.srt` or `.vtt`
-files alongside the PDFs. They are not in this repository. The course's note in `resources/` (or,
+files alongside the PDFs. They are not in this repository. The course's note in `Resources/` (or,
 not yet carried over, its entry in `_archive/resources/`) says which courses have them and how many.
 
 **Licence first, using the table in `adapt-material` step 6.** MIT OCW is CC BY-NC-SA, so these
-adaptations are publishable in `adapted/` with attribution and the same licence. Treat a
+adaptations are publishable in `Adapted/` with attribution and the same licence. Treat a
 recording from anywhere else (a paywalled course, a conference talk, a departmental seminar) as
 **unresolved until its licence is checked**. Its adaptation goes to `private/adapted/` until then.
 Never guess in the publishing direction.
@@ -49,7 +49,7 @@ Triage the set before starting, and show him the triage:
 - **Worth it** — worked examples and problem sessions, where the value is watching a choice get
   made and a wrong route rejected. A textbook presents the solution; a recording shows the search.
   This is the part that matches how he wants to study, and it is usually a minority of the files.
-- **Redundant** — the standard exposition of material a book in `resources/` covers better.
+- **Redundant** — the standard exposition of material a book in `Resources/` covers better.
   Say which book, and skip.
 - **Unclear** — read the first few minutes and decide.
 
@@ -127,12 +127,12 @@ without comment.
 
 Follow `adapt-material` step 6, with these specifics:
 
-- `adapted/<Topic> — adapted from <course> lecture <n>.md`, or one note per coherent run of lectures
+- `Adapted/<Topic> — adapted from <course> lecture <n>.md`, or one note per coherent run of lectures
   where they form a single argument. Not one note per 76 recordings.
 - Set `source:` and `**Source:**` to the course, the recording, and the timestamp range.
-- Link what was produced from the course's note in `resources/`, and record in its verdict what the triage concluded — which recordings were worth it and which were
+- Link what was produced from the course's note in `Resources/`, and record in its verdict what the triage concluded — which recordings were worth it and which were
   redundant. **That triage is the expensive judgement here**, exactly as a verdict is in
-  `resources/`, and redoing it in six months is the waste this avoids.
+  `Resources/`, and redoing it in six months is the waste this avoids.
 - Report the count of `**Unverified.**` marks left in the file. That number is the honest measure of
   how much of the document is reconstruction rather than record, and it is what tells him whether
   to check it against the notes PDF before trusting it.

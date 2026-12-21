@@ -68,7 +68,7 @@ Russian classics are in play when they are genuinely the better text; he reads R
   "a comprehensive introduction" is not.
 - **Search fresh every time.** What is best for a topic changes, and a stale recommendation from
   recall is worse than none.
-- **Record the verdict in `resources/`**, one note per source. The judgement is the expensive
+- **Record the verdict in `Resources/`**, one note per source. The judgement is the expensive
   part; it is why that catalogue exists instead of a bookmark folder.
 
 ## Signals an explanation isn't landing

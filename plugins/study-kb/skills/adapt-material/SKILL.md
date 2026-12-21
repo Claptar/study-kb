@@ -121,7 +121,7 @@ Work this out explicitly before writing a line of the adaptation. It is most of 
 ---
 type: adapted
 source: <author, title, section>
-catalogue: "[[<the source's note in resources/, e.g. ocw-6041sc>]]"
+catalogue: "[[<the source's note in Resources/, e.g. ocw-6041sc>]]"
 licence: <the source's licence, and therefore this file's — see step 6>
 adapted: YYYY-MM-DD
 depth: full | delta | teaching
@@ -222,12 +222,12 @@ Obsidian nor the site renders, and which do not survive as plain text either.
 ### First: check the licence, because it decides where this goes
 
 An adaptation is a **derivative work**, and the vault is published as a public site. Before writing
-the file, settle the source's licence and file accordingly. The source's note in `resources/` carries
+the file, settle the source's licence and file accordingly. The source's note in `Resources/` carries
 it; if it does not, resolve it now and record it there.
 
 | Source licence | Goes to | Published |
 | --- | --- | --- |
-| CC BY-NC-SA (MIT OCW), CC BY, CC BY-SA, CC BY-NC, CC0 / public domain | `adapted/` | yes — with attribution, and the file carries **the same licence**, because share-alike propagates |
+| CC BY-NC-SA (MIT OCW), CC BY, CC BY-SA, CC BY-NC, CC0 / public domain | `Adapted/` | yes — with attribution, and the file carries **the same licence**, because share-alike propagates |
 | **CC BY-ND, CC BY-NC-ND** | `private/adapted/` | **no — `ND` forbids distributing an adaptation.** It reads as permissive because it is Creative Commons, and it is the one CC family that rules a published rewrite out |
 | all rights reserved — textbooks, paywalled papers, unlicensed course pages; a software licence (MIT, BSD) on a course repo | `private/adapted/` | no — synced to his devices, never published |
 | unclear | `private/adapted/` | no — and say plainly that the licence is unresolved |
@@ -237,7 +237,7 @@ when installed as a plugin, and the repository's root instruction files are not 
 other files point here rather than restating the table.
 
 **Never guess in the publishing direction.** An unresolved licence goes to `private/adapted/`, not
-to `adapted/`: a wrongly published derivative cannot be recalled from a public site. Say which you chose and why, in one line, when you hand the work over — this is a
+to `Adapted/`: a wrongly published derivative cannot be recalled from a public site. Say which you chose and why, in one line, when you hand the work over — this is a
 decision he should be able to overrule.
 
 Both locations use the same template and the same rules; only the destination differs.
@@ -246,7 +246,7 @@ Both locations use the same template and the same rules; only the destination di
 
 - Start from `templates/Adapted.md`, and fill `licence` and `source` first — they are what a later
   reader needs to know whether the file can be shared.
-- Give the source a note in `resources/` (from `templates/Resource.md`, its library slug in
+- Give the source a note in `Resources/` (from `templates/Resource.md`, its library slug in
   `aliases:`) with the verdict from step 4.6, its `access` and `licence`, and a link to what you just
   wrote. The judgement is the expensive part; it is why that catalogue exists. If the source has an
   entry in `_archive/resources/`, carry it over now rather than starting fresh. **For a file in

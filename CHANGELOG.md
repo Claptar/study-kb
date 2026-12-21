@@ -16,6 +16,11 @@ with **Breaking.**
 Entries accumulate under **Unreleased** as the work happens on a branch. The change that releases
 them renames that heading to the version and date, and the release job publishes the section as-is.
 
+## 26-355.3 — 2026-12-21
+
+- **Breaking.** The vault's published folders start with a capital letter: `Sessions/`, `Plans/`, `Resources/`, and, once they exist, `Adapted/` and `Expositions/`. Folders that never publish stay lower case (`inbox/`, `private/`, `templates/`, `attachments/`), and so does everything in `_archive/`.
+- Each subject folder holds an `index.md` with only its title: the subject's page on the site, and what the home page links to. A new subject gets its folder, that page, a `Backlog.md` heading and a home-page line together.
+
 ## 26-355.2 — 2026-12-21
 
 - **Breaking.** A subject is a folder: topic notes live in `Knowledge base/<subject>/` — `Linear algebra`, `Probability theory`, `Statistics`, `Bioinformatics`, `Algorithms` — instead of `topics/` with a subject tag. Stochastic processes sit under `Probability theory` for now. A backlog entry or an adapted note, which cannot sit in the folder, carries the subject as a tag (`#linear-algebra`).

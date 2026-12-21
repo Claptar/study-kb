@@ -29,15 +29,15 @@ The vault is the repository root; paths named bare in these skills (`Backlog.md`
 are relative to it.
 
 ```
-index.md            the home page, for people: what this is, his background, the way in
+index.md            the home page, for people: what this is, his background, the subjects
 Backlog.md          **Next**, then a heading per subject: questions and topics with no note yet
 Reference/          for readers: what each kind of note is, the statuses, the markers
-Knowledge base/     topic notes, a folder per subject: his record of a topic, any size
-sessions/           one note per session, "YYYY-MM-DD Topic": the whole session record
-resources/          one note per book, course or paper: verdict, licence, access
-plans/              learning plans — designed in advance, never evidence
-adapted/            someone else's material rewritten, where the licence allows publishing
-expositions/        his own exposition — material he wrote, not evidence
+Knowledge base/     topic notes, a folder per subject with an index.md as its page
+Sessions/           one note per session, "YYYY-MM-DD Topic": the whole session record
+Resources/          one note per book, course or paper: verdict, licence, access
+Plans/              learning plans — designed in advance, never evidence
+Adapted/            someone else's material rewritten, where the licence allows publishing
+Expositions/        his own exposition — material he wrote, not evidence
 inbox/              not yet filed: phone captures, pasted session records      (unpublished)
 private/            synced, never published; private/adapted/ among it          (unpublished)
 templates/          Topic, Session, Resource, Plan, Adapted                     (unpublished)
@@ -45,8 +45,10 @@ attachments/        images
 _archive/           the knowledge base before the restart, verbatim             (unpublished)
 ```
 
-`adapted/` and `expositions/` are created when first needed. The site publishes everything except
+`Adapted/` and `Expositions/` are created when first needed. The site publishes everything except
 the folders marked unpublished; a note is kept off it by its folder, never by a property.
+
+A folder that shows on the site starts with a capital letter; one that never publishes stays lower case. Write the paths exactly as above: a cloud session runs on Linux, where `sessions/` would be a second folder beside `Sessions/`.
 
 `sources/` — the downloaded material itself — is **not here**. It lives in the
 [library repository](https://github.com/Claptar/knowledge-base-library) with its converted
@@ -74,7 +76,7 @@ name can never capture the link.
   satisfy it.
 - **Renaming from a shell** breaks links that Obsidian would have rewritten: grep for the old name
   and fix every link in the same change.
-- **A subject is a folder** under `Knowledge base/`: `Linear algebra`, `Probability theory`, `Statistics`, `Bioinformatics`, `Algorithms`. Stochastic processes sit under `Probability theory` until they grow enough to need their own; a new subject folder is made only with him. A topic note sits in exactly one subject folder, so the subject is never a tag on it. Where a note cannot sit in its subject's folder — a backlog entry, an adapted note — the subject is a tag: the folder's name in lower case with hyphens, `#linear-algebra`, `#probability-theory`.
+- **A subject is a folder** under `Knowledge base/`: `Linear algebra`, `Probability theory`, `Statistics`, `Bioinformatics`, `Algorithms`. Stochastic processes sit under `Probability theory` until they grow enough to need their own. Each subject folder holds an `index.md` with only its title: the subject's page on the site, which lists its topics, and what the home page links to. Never put topic content in it. A new subject is made only with him, and gets its folder, its `index.md`, a heading in `Backlog.md` and a line on the home page together. A topic note sits in exactly one subject folder, so the subject is never a tag on it. Where a note cannot sit in its subject's folder — a backlog entry, an adapted note — the subject is a tag: the folder's name in lower case with hyphens, `#linear-algebra`, `#probability-theory`.
 - **Properties are few**: `type`, `status` on topics, `up` for a child topic, `created`, plus each template's own. Do not add one for a case that has not arisen.
 - New prose is **one paragraph per line**: the vault is edited on a phone. Maths in `$…$` and
   `$$…$$`, never `\(…\)` or `\[…\]`. Dates absolute (`2026-12-22`).
@@ -160,7 +162,7 @@ a marked draft: `status: draft`, and at the very top
 leaves `draft` only when a session works through it, and is then rewritten from that session, not
 promoted by editing the status.
 
-### sessions/ — `templates/Session.md`
+### Sessions/ — `templates/Session.md`
 
 One note per session, named `YYYY-MM-DD Topic`, holding the whole session record. Its `topics:`
 property links every topic note it touched, so each topic lists its sessions as backlinks.
@@ -194,7 +196,7 @@ delete a marker.
 **Teaching — keep / change** records what helped and what got in the way, from his reactions, so
 session craft can be judged from the record.
 
-### plans/ — `templates/Plan.md`
+### Plans/ — `templates/Plan.md`
 
 Written *before* the work: a concept dependency map from what he holds to a named destination,
 each node carrying the question that would force the concept. It inverts every other rule here:
@@ -208,7 +210,7 @@ each node carrying the question that would force the concept. It inverts every o
   one. The plan from before the restart is `_archive/path.md`, material like the rest.
 - **Delete nodes that turn out wrong**, and say so in the session note. That is the plan working.
 
-### resources/ — `templates/Resource.md`
+### Resources/ — `templates/Resource.md`
 
 One note per book, course or paper, named by its title. Every entry carries a **verdict** —
 including what is wrong with the source — because that judgement is the expensive part and the
@@ -224,20 +226,20 @@ The catalogue from before the restart is `_archive/resources/<subject>.md`, entr
 verdicts are reusable: when a source is recommended, adapted or worked from, give it a note here,
 carrying the old verdict over if one exists — never in bulk.
 
-### adapted/ and private/adapted/ — `templates/Adapted.md`
+### Adapted/ and private/adapted/ — `templates/Adapted.md`
 
 Someone else's material — a chapter, lecture notes, a paper — rewritten motivation-first, produced by
 `adapt-material`, which owns the shape and decides the folder from the licence.
 
-### expositions/
+### Expositions/
 
 His own expository writing — the explanation he would give if he had to teach the thing.
 
 | | Holds | Earned by |
 | --- | --- | --- |
-| `Knowledge base/`, `sessions/` | the **record** of his trajectory | a session; `status: solid` needs *How I could have come up with this* in his words |
-| `expositions/` | **material he wrote** — exposition aimed at a reader | writing it |
-| `adapted/` | **someone else's material**, rewritten motivation-first | a source going through `adapt-material` |
+| `Knowledge base/`, `Sessions/` | the **record** of his trajectory | a session; `status: solid` needs *How I could have come up with this* in his words |
+| `Expositions/` | **material he wrote** — exposition aimed at a reader | writing it |
+| `Adapted/` | **someone else's material**, rewritten motivation-first | a source going through `adapt-material` |
 
 **An exposition is not evidence of understanding.** A clean exposition can be produced without
 deriving anything, and several were written with an AI assistant — each carries a provenance callout
@@ -313,7 +315,7 @@ For a topic note's *Still loose*, or under its subject in `Backlog.md` if no top
 
 At the end of a session with write access, and for every session record found in `inbox/`:
 
-1. The session note goes to `sessions/YYYY-MM-DD Topic.md`, its `topics:` property linking every
+1. The session note goes to `Sessions/YYYY-MM-DD Topic.md`, its `topics:` property linking every
    topic it touched.
 2. **Resume at** becomes **Next** in `Backlog.md`.
 3. In each topic note: a new question becomes the opening callout; **Map** updates the **Route**;
