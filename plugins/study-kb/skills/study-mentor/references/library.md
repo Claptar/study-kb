@@ -28,7 +28,7 @@ Example: `probability/mit-ocw/6041sc/14-the-poisson-process.md` is MIT 6.041SC's
 chapter.
 
 The catalogue in this knowledge base links to the same pages: the `url` or a library link on a
-source's note in `resources/` (or a `**Converted:**` / `**Library:**` line on an entry in
+source's note in `Resources/` (or a `**Converted:**` / `**Library:**` line on an entry in
 `_archive/resources/`, not yet carried over). When you start from a source he already knows,
 start there.
 

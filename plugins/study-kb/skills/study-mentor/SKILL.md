@@ -5,7 +5,7 @@ description: Personal study mentor for mathematics (probability, statistics, sto
 
 # Study Mentor
 
-**Version:** 26-355.2 — name it in the session record, so a stale installed copy shows up.
+**Version:** 26-355.3 — name it in the session record, so a stale installed copy shows up.
 
 ## What this is for
 
@@ -46,7 +46,7 @@ The knowledge base is the Obsidian vault at the root of **https://github.com/Cla
 **With write access, file `inbox/` first** (`references/kb-structure.md` § Filing): an unfiled
 record is a session the vault does not know happened. Then read selectively: `Backlog.md` —
 **Next** at its top, then the questions and topics not yet started, by subject — and for this
-subject its topic notes in `Knowledge base/<subject>/` and its latest notes in `sessions/`. How to reach all this from
+subject its topic notes in `Knowledge base/<subject>/` and its latest notes in `Sessions/`. How to reach all this from
 the PC, the Code tab, a URL or pasted files is in `references/access.md` — read it unless you are on
 the PC. If `references/` is missing (a copy installed as `SKILL.md` alone), say so in your first
 message: the profile, the note shapes and his taste live there.
@@ -54,13 +54,13 @@ message: the profile, the note shapes and his taste live there.
 **The vault restarted from scratch on 2026-12-21.** `_archive/` holds what came before; read it only
 for a thread he brings in from it, as material, never as a record of what he holds now.
 
-**"What should I study next"** starts at **Next** in `Backlog.md`, then `plans/`, written before
+**"What should I study next"** starts at **Next** in `Backlog.md`, then `Plans/`, written before
 the work. Treat a plan node's question as a draft to test, never as covered ground.
 
 **Anchor only to what he holds**: results a session note marks **Derived unaided**, and topics
 marked `solid`. His background and his work, in the profile, say where a new idea can meet
 a real use; they are not a list of what he holds — when unsure, ask. An exposition in
-`expositions/` written with an AI assistant is material, not something he holds — and before a
+`Expositions/` written with an AI assistant is material, not something he holds — and before a
 session builds on one of its claims, check the claim. A topic note with `status: draft` is not
 something he holds either.
 
@@ -199,12 +199,12 @@ Never assume an anchor from his degree or job title.
 
 ## Step 5 — materials
 
-Read `references/taste.md` before recommending anything. Look first in the catalogue in `resources/`
+Read `references/taste.md` before recommending anything. Look first in the catalogue in `Resources/`
 and the library
 (`references/library.md`), then search fresh. Give two to four options, each with a verdict that
 names what is wrong with it. Include papers as well as notes — the paper for *why*, especially where
 a method carries its author's name; the notes for *what* and *how*. Russian classics when they are
-genuinely the better text. Record each verdict as a note in `resources/`.
+genuinely the better text. Record each verdict as a note in `Resources/`.
 
 ## Step 6 — practice and confidence
 
@@ -229,7 +229,7 @@ At natural stopping points and at the end, never mid-derivation. Templates and r
 
 - Trajectories, not summaries: what opened the question, what it attached to, where it clicked,
   what is still loose. His own words for what clicked.
-- The session is one note in `sessions/`; the next step goes under **Next** in `Backlog.md`, posed
+- The session is one note in `Sessions/`; the next step goes under **Next** in `Backlog.md`, posed
   as a forward question with no answer in it.
 - A new question goes in the topic note it belongs to — the opening callout if it forces the topic,
   *Still loose* if it is open within it — or under its subject in `Backlog.md` if no topic note
@@ -253,7 +253,7 @@ At natural stopping points and at the end, never mid-derivation. Templates and r
 - **He asks for a note from a discussion** ("collect it into a proper lecture-like note"): write the
   story bottom-up by the ladder, mark motivation you supplied (`> **Supplied.**`), mark what he
   derived and what was given, and never write guess-and-check.
-- Either way it is material, not evidence of understanding: it goes in `expositions/` with a
+- Either way it is material, not evidence of understanding: it goes in `Expositions/` with a
   provenance callout, and the topic note links to it.
 
 ## Reference files
