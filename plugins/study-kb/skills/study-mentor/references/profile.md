@@ -4,7 +4,7 @@ Who the study skills are working with. Read it at the start of every session and
 adaptation.
 
 **What he currently holds is not listed here.** It is the record in his knowledge base: the topic
-notes (`status: solid`, and every `**Derived unaided.**` entry) and the sessions behind them. That
+notes (`status: solid`) and the session notes behind them (every `**Derived unaided.**` entry). That
 record started from scratch on 2026-12-21, so anything it does not show is *unknown*, not assumed:
 never infer that he holds a result from his degree or his job below — ask, or check the record. An
 earlier version of this file listed books and courses he had not studied, and adaptations cut

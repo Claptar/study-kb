@@ -16,6 +16,13 @@ with **Breaking.**
 Entries accumulate under **Unreleased** as the work happens on a branch. The change that releases
 them renames that heading to the version and date, and the release job publishes the section as-is.
 
+## 26-355.2 — 2026-12-21
+
+- **Breaking.** A subject is a folder: topic notes live in `Knowledge base/<subject>/` — `Linear algebra`, `Probability theory`, `Statistics`, `Bioinformatics`, `Algorithms` — instead of `topics/` with a subject tag. Stochastic processes sit under `Probability theory` for now. A backlog entry or an adapted note, which cannot sit in the folder, carries the subject as a tag (`#linear-algebra`).
+- **Breaking.** The markers — `**Derived unaided.**`, `**Not yet derived.**`, `**Unverified.**` — live in session notes only. A topic note no longer has a *Derived unaided* section; a result taken on trust is listed in its *Still loose*. Session notes are a dated record and are not revised.
+- `Backlog.md` has a heading per subject under **Next**, each entry ending with its subject's tag.
+- The vault gains `Reference/`, which explains note types, statuses and markers to readers; filing a session never changes it.
+
 ## 26-355.1 — 2026-12-21
 
 **Breaking.** The plugin has its own repository, this one, and the knowledge base it serves

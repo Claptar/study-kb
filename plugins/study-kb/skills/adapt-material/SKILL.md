@@ -72,8 +72,9 @@ Read, in the neighbouring skill:
   Read this one every time; it is the difference between a rewrite that lands and one that is
   merely tidy.
 
-Then read the topic notes in `topics/` for this subject and its neighbours: **they are the only
-record of what he holds** (`status: solid`, and the `**Derived unaided.**` entries). If he has
+Then read the topic notes in `Knowledge base/` for this subject and its neighbours, and the session
+notes behind them: **they are the only record of what he holds** (`status: solid` on a topic, and
+the `**Derived unaided.**` entries in its sessions). If he has
 already been through neighbouring material, the adaptation should attach to what is recorded there
 rather than re-establishing it. `_archive/` predates a restart and is not evidence of anything.
 
@@ -124,7 +125,7 @@ catalogue: "[[<the source's note in resources/, e.g. ocw-6041sc>]]"
 licence: <the source's licence, and therefore this file's — see step 6>
 adapted: YYYY-MM-DD
 depth: full | delta | teaching
-tags: [<area>]
+tags: [<subject>]   # the subject folder's name as a tag: linear-algebra, probability-theory, …
 ---
 **Source:** <author, title, section; link; timestamps if a lecture>
 **Assumed known:** what was cut as already held — listed so the cuts are visible
@@ -251,9 +252,9 @@ Both locations use the same template and the same rules; only the destination di
   entry in `_archive/resources/`, carry it over now rather than starting fresh. **For a file in
   `private/adapted/`, write `Adapted: private (not published)` as plain text, never as a link** — a
   link from a public note to an unpublished one would show its name on the site.
-- If the topic has a note in `topics/`, link the adaptation from it. If it doesn't, **do not create
+- If the topic has a note in `Knowledge base/`, link the adaptation from it. If it doesn't, **do not create
   one.** An adaptation is material, not a session, and a topic note is harvested from a session.
-  If the adaptation opens a real question, add it to `Backlog.md`. The topic note comes when a
+  If the adaptation opens a real question, add it under its subject in `Backlog.md`. The topic note comes when a
   session works through the adaptation.
 - If working through it should be the next thing, put that under **Next** in `Backlog.md` as a
   concrete step: which sections, which proofs to attempt.
