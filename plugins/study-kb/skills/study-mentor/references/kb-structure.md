@@ -50,10 +50,7 @@ the folders marked unpublished; a note is kept off it by its folder, never by a 
 
 A folder that shows on the site starts with a capital letter; one that never publishes stays lower case. Write the paths exactly as above: a cloud session runs on Linux, where `sessions/` would be a second folder beside `Sessions/`.
 
-`sources/` — the downloaded material itself — is **not here**. It lives in the
-[library repository](https://github.com/Claptar/knowledge-base-library) with its converted
-markdown and the two skills that fetch and convert it. The library's *published* books and paper
-summaries can be read from anywhere by URL: see `library.md` in this directory.
+**Someone else's material is not stored — here or anywhere.** A source is read from where its author published it, or from a file he hands over in the session, and never downloaded into the vault or converted. Its note in `Resources/` keeps the link, the licence and his verdict.
 
 ### The archive
 
@@ -214,9 +211,10 @@ each node carrying the question that would force the concept. It inverts every o
 
 One note per book, course or paper, named by its title. Every entry carries a **verdict** —
 including what is wrong with the source — because that judgement is the expensive part and the
-reason not to search the same ground twice. Its `aliases:` holds the source's slug in the library
-(`ocw-6041sc`), so `[[ocw-6041sc]]` reaches it and the library's `sources/<slug>/` matches it.
+reason not to search the same ground twice. Its `aliases:` holds a short slug for the source
+(`ocw-6041sc`), so `[[ocw-6041sc]]` reaches it.
 
+- **`url`** — where the source lives. A skill reads it from there; nothing is copied into the vault.
 - **`access`** — `fetchable` / `local` / `private-host` / `unreadable`: whether an agent can actually
   open it. An out-of-reach source is reported as such, **never** reconstructed from memory.
 - **`licence`** — decides where an adaptation may live. The table is in

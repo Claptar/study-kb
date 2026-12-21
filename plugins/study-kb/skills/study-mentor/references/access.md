@@ -31,9 +31,5 @@ from `kb-structure.md`, and you say plainly that nothing was saved.
 session record, and he is the transport layer: say so plainly rather than pretending the write
 happened, and never leave him splicing fragments by hand.
 
-**The library is reachable the same way.** Other people's courses as books, plus paper summaries,
-are public and readable by URL from anywhere. How to find a chapter or a paper in one fetch, and
-what to check before relying on it, is in `library.md` in this directory.
-
 **His profile** is `profile.md` in this directory, not in the vault: it travels with the skills, so
 every route above has it.

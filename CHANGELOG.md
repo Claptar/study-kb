@@ -16,6 +16,11 @@ with **Breaking.**
 Entries accumulate under **Unreleased** as the work happens on a branch. The change that releases
 them renames that heading to the version and date, and the release job publishes the section as-is.
 
+## 26-355.4 — 2026-12-21
+
+- **Breaking.** The library repository is abandoned, and the skills no longer use it: `references/library.md` is gone, and so are the `collect-materials` / `normalise-materials` hand-offs. A source is read from where its author published it, or from a file he hands over, and never downloaded or converted. Its note in `Resources/` keeps the link (`url:`), the licence and the verdict; `aliases:` holds a short slug of its own.
+- `adapt-material` and `adapt-recordings` work from the original: the published page, PDF or captions, or the file he supplies.
+
 ## 26-355.3 — 2026-12-21
 
 - **Breaking.** The vault's published folders start with a capital letter: `Sessions/`, `Plans/`, `Resources/`, and, once they exist, `Adapted/` and `Expositions/`. Folders that never publish stay lower case (`inbox/`, `private/`, `templates/`, `attachments/`), and so does everything in `_archive/`.
