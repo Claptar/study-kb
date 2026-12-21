@@ -1,0 +1,18 @@
+{
+  "name": "study-kb",
+  "description": "A study mentor and two material-adapters for a personal mathematics and computational-biology knowledge base. Rewrites chapters, papers and lecture recordings into the form they are actually learned from, and teaches motivation-first and Socratically. Collecting and converting source material is the companion study-library plugin.",
+  "version": "26-355.1",
+  "author": {
+    "name": "Claptar",
+    "url": "https://github.com/Claptar"
+  },
+  "homepage": "https://github.com/Claptar/study-kb",
+  "keywords": [
+    "study",
+    "mathematics",
+    "probability",
+    "stochastic-processes",
+    "computational-biology",
+    "knowledge-base"
+  ]
+}

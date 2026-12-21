@@ -1,0 +1,322 @@
+# Knowledge base structure
+
+An **Obsidian vault** at the root of a private git repository, edited on his PC and phone (Obsidian
+Sync between them, Obsidian Git from the PC to GitHub) and published as a site. Plain markdown with `[[wikilinks]]`: every note should make sense to
+a human reading it directly — it is his notes, not a machine log.
+
+## Before creating anything here
+
+**This is a route through ideas, indexed by question — not a library, a reference or a course.**
+Completeness is not a goal; it is the failure mode. A knowledge base 40% complete and densely
+cross-linked is worth more than one 95% complete and flat, because the missing 55% is in the
+textbooks and the connections are nowhere else.
+
+Four questions, and they apply to a refactor or a convention as much as to a note:
+
+1. **Whose is it?** Someone else's text is not a knowledge base entry. Cite it, or adapt it.
+2. **Which question or topic does it serve?** Name it. "For completeness" is not an answer.
+3. **Does it make something easier to find, or just add something to find?**
+4. **Would a human reading it in six months be better off?**
+
+If a proposal fails these, say so rather than building it. The failure mode of a knowledge base is
+silent: a bad structure still renders, and only stops paying six months later when nothing can be
+found in it. The four recurring pulls to resist are **accumulate**, **restate**, **seed unmarked**
+and **systematise** — each is expanded, with examples, in the repository's `AGENTS.md`.
+
+## Layout
+
+The vault is the repository root; paths named bare in these skills (`Backlog.md`, `topics/`) are
+relative to it.
+
+```
+index.md            the home page, for people: what this is, his background, the subjects
+Backlog.md          **Next**, then questions and topics with no note yet
+topics/             topic notes: his record of a topic, any size
+sessions/           one note per session, "YYYY-MM-DD Topic": the whole session record
+resources/          one note per book, course or paper: verdict, licence, access
+plans/              learning plans — designed in advance, never evidence
+adapted/            someone else's material rewritten, where the licence allows publishing
+expositions/        his own exposition — material he wrote, not evidence
+inbox/              not yet filed: phone captures, pasted session records      (unpublished)
+private/            synced, never published; private/adapted/ among it          (unpublished)
+templates/          Topic, Session, Resource, Plan, Adapted                     (unpublished)
+attachments/        images
+_archive/           the knowledge base before the restart, verbatim             (unpublished)
+```
+
+`adapted/` and `expositions/` are created when first needed. The site publishes everything except
+the folders marked unpublished; a note is kept off it by its folder, never by a property.
+
+`sources/` — the downloaded material itself — is **not here**. It lives in the
+[library repository](https://github.com/Claptar/knowledge-base-library) with its converted
+markdown and the two skills that fetch and convert it. The library's *published* books and paper
+summaries can be read from anywhere by URL: see `library.md` in this directory.
+
+### The archive
+
+**The vault restarted from scratch on 2026-12-21.** `_archive/` holds the knowledge base as it was
+before: `topics/`, `practice/`, `log.md`, `path.md`, `notes/`, `resources/`, `adapted/`. It is
+**material, not record**: nothing in it counts as something he holds now. Read it only for a thread
+he brings in from it. A session that picks up an archived thread writes the new topic note from the
+session, links the archived file, and leaves the archive untouched — never carry pieces over in
+bulk. Link into it by full path, `[[_archive/topics/shear|shears]]`, so a new note with a similar
+name can never capture the link.
+
+## Conventions
+
+- **The file name is the title**: sentence case, readable, unique across the vault —
+  `Linear spaces.md`, `Where the determinant comes from.md`. No `# ^ [ ] | : \ / ? * " < >` in a
+  name. **No title heading in the body.** Never rename by changing case alone.
+- **Wikilinks** inside the vault: `[[Note]]`, `[[Note#Heading]]`, `[[Note|shown text]]`; in a table,
+  `[[Note\|text]]`. Markdown links are for the web. **A link to a note that does not exist yet is
+  fine** — it is the frontier, a concept named but not yet worked. Never create an empty note to
+  satisfy it.
+- **Renaming from a shell** breaks links that Obsidian would have rewritten: grep for the old name
+  and fix every link in the same change.
+- **Properties are few**: `type`, `status` on topics, `tags` for the subject (`linear-algebra`,
+  `probability`, `statistics`, `bioinformatics`, `biophysics`) — the subjects are how the vault is
+  browsed, and the site builds a page per tag — `up` for a child topic, `created`, plus each template's own. Do not add one for
+  a case that has not arisen.
+- New prose is **one paragraph per line**: the vault is edited on a phone. Maths in `$…$` and
+  `$$…$$`, never `\(…\)` or `\[…\]`. Dates absolute (`2026-12-22`).
+- **Start every new note from its template** in `templates/`; the `%% … %%` comments in a template
+  say what each section is for, and are deleted as the section is filled.
+
+## The notes
+
+### His profile is not in the vault
+
+The vault and its site are for people. Who he is and how he studies is `references/profile.md` in
+these skills; **what he holds is the topic notes** — `status: solid` and the `**Derived unaided.**`
+entries — and nowhere else. Never keep a second list of it. A change to the profile itself (a new
+direction, a correction) is a change to the skills' repository: propose it, never edit an installed
+copy.
+
+### Questions live in the notes
+
+There is no question index. A question lives where it belongs: the question that forces a topic
+opens its note; an open one within a topic goes in its *Still loose*; a suspected link to another
+topic goes in *Connections to check*. **Never attach a question to the nearest topic note for
+convenience**: a wrong attachment implies a connection nobody checked.
+
+### Backlog.md
+
+At its top, **Next**: one or two steps the next session can start from cold, each posed as a forward
+question with no answer, equation or premise he could derive himself. Below it, the questions and
+topics that have **no note yet**, one line each, in his words where he gave them. An entry leaves
+the backlog when a session gives it a topic note.
+
+### index.md
+
+The home page, written for people: what this is, the criterion, his background, and the subjects as
+tag links. It changes rarely, and never as part of filing a session.
+
+### topics/ — `templates/Topic.md`
+
+His record of a topic, at any size. It opens with the question that forces it, in a
+`> [!question]` callout, and then:
+
+- **Route** — the steps, each as a question, in the order that makes each necessary, marked where
+  reached. This is the map he asked a tutor to keep visible; keep it current.
+- **Built from** and **Where else this shows up** — connections *he* has made, inbound and outbound.
+  Be specific: "related to linear algebra" is worthless; "the covariance operator is the Gram matrix
+  of centred features, so the spectral story is the one from PCA" is the content. **The outbound
+  half is the one usually skipped** — a derivative tied only to limits is not yet understood; tied
+  to physics, optimisation and machine learning, it is.
+- **Connections to check** — proposed, not yet his, each with the reason to suspect it. A link
+  outside the book that a session notices but does not pursue goes here.
+- **How I could have come up with this** — his answer, in his words. `status: solid` is earned by
+  this section and nothing else.
+- **Exercises** — `### E1`, `### E2`, … each a statement or a pointer (book, section, number),
+  linking to the attempts in session notes.
+- **Still loose** — open threads with enough context to resume cold; traps in his words, linked to
+  the session where they happened.
+- **Derived unaided** — dated one-liners: what, how far, what help came first, which session.
+
+`status`: `draft | open | resting | solid`.
+
+**Splitting.** When a step of the route grows its own question, extract it into a child note
+(Obsidian's Note composer, or by hand), give the child `up: "[[Parent]]"`, and leave a one-line
+route step in the parent linking to it. The parent becomes a hub, so every existing link still lands
+somewhere useful. Then grep for heading links into the moved section — `[[Parent#…]]`, exercise
+links like `[[Parent#E3]]` included — and repoint them.
+
+**Drafts.** A topic seeded from his older notes, handwritten notes or the archive is allowed only as
+a marked draft: `status: draft`, and at the very top
+`> [!warning] Draft — seeded from <what>, <date>. Not yet mine.` A draft is never evidence: no
+`**Derived unaided.**`, no *How I could have come up with this* in his name, nothing in *Built
+from* he has not made himself — a draft's proposed connections go under *Connections to check*. It
+leaves `draft` only when a session works through it, and is then rewritten from that session, not
+promoted by editing the status.
+
+### sessions/ — `templates/Session.md`
+
+One note per session, named `YYYY-MM-DD Topic`, holding the whole session record. Its `topics:`
+property links every topic note it touched, so each topic lists its sessions as backlinks.
+`skill:` names the skill and version that ran (`study-mentor 26-355`), which is how a stale
+installed copy gets noticed.
+
+**Attempts** sit under headings matching the topic's exercises (`### E1`), each with: how far he
+worked unaided; where he asked for a hint (which rung) and what unstuck him — anything supplied
+without his asking is marked *unasked*, a session failure rather than his; the outcome; and what it
+revealed — the underlying gap, *or* the capability, when what it revealed is that he could do it.
+
+**An attempt record, not a mistake log.** The blocker for his independence is performance pressure
+rather than competence, so the unaided fields are the point, not decoration. Give
+`**Derived unaided.**` a unit — "unaided from the joint PMF on, once a mean was shown not to fix a
+distribution" — and never put it on a problem that needed help without saying where. A right answer
+by an unconvincing route is a gap, not a success. It is a record to look things up in, never a
+count read back to him.
+
+**Teaching — keep / change** records what helped and what got in the way, from his reactions, so
+session craft can be judged from the record.
+
+### plans/ — `templates/Plan.md`
+
+Written *before* the work: a concept dependency map from what he holds to a named destination,
+each node carrying the question that would force the concept. It inverts every other rule here:
+
+- **No `status`, no markers, nothing that reads as evidence.** Planned is not held.
+- **A node is not a note.** Completing one creates nothing; a session does, and most nodes never get
+  a note.
+- **Its questions are proposed, not asked.** They stay out of topic notes and the backlog until he
+  holds one without re-reading the node.
+- **Keep plans few** — a new plan needs a new destination; anything else is a layer in an existing
+  one. The plan from before the restart is `_archive/path.md`, material like the rest.
+- **Delete nodes that turn out wrong**, and say so in the session note. That is the plan working.
+
+### resources/ — `templates/Resource.md`
+
+One note per book, course or paper, named by its title. Every entry carries a **verdict** —
+including what is wrong with the source — because that judgement is the expensive part and the
+reason not to search the same ground twice. Its `aliases:` holds the source's slug in the library
+(`ocw-6041sc`), so `[[ocw-6041sc]]` reaches it and the library's `sources/<slug>/` matches it.
+
+- **`access`** — `fetchable` / `local` / `private-host` / `unreadable`: whether an agent can actually
+  open it. An out-of-reach source is reported as such, **never** reconstructed from memory.
+- **`licence`** — decides where an adaptation may live. The table is in
+  `../adapt-material/SKILL.md` § Step 6, and it is the only copy.
+
+The catalogue from before the restart is `_archive/resources/<subject>.md`, entries by slug. Its
+verdicts are reusable: when a source is recommended, adapted or worked from, give it a note here,
+carrying the old verdict over if one exists — never in bulk.
+
+### adapted/ and private/adapted/ — `templates/Adapted.md`
+
+Someone else's material — a chapter, lecture notes, a paper — rewritten motivation-first, produced by
+`adapt-material`, which owns the shape and decides the folder from the licence.
+
+### expositions/
+
+His own expository writing — the explanation he would give if he had to teach the thing.
+
+| | Holds | Earned by |
+| --- | --- | --- |
+| `topics/`, `sessions/` | the **record** of his trajectory | a session; `status: solid` needs *How I could have come up with this* in his words |
+| `expositions/` | **material he wrote** — exposition aimed at a reader | writing it |
+| `adapted/` | **someone else's material**, rewritten motivation-first | a source going through `adapt-material` |
+
+**An exposition is not evidence of understanding.** A clean exposition can be produced without
+deriving anything, and several were written with an AI assistant — each carries a provenance callout
+saying so. Link them from topic notes; never merge one into a topic note, and never promote one by
+giving it a `status`.
+
+## Where a session is written down
+
+| Where | At the start | At the end |
+| --- | --- | --- |
+| **Claude Code on his PC** | file `inbox/` | write the notes into the vault directly. Do not commit: Obsidian Git syncs. Show a summary of what changed |
+| **The Code tab** (cloud Claude Code on the repository) | file `inbox/` | the same filing, committed to the session's branch; end by asking him to tap **Create PR** into `main` |
+| **Anything else** — a claude.ai chat, a read-only connector, pasted files | — | the **session record** below, and say plainly that nothing was saved |
+
+### The session record
+
+The fallback route's whole write-back, and the shape of every session note. It is a complete
+session note: he copies it into a new note on his phone, it lands in `inbox/`, and the next session
+with write access files it. Give it as **one fenced code block** (four backticks, `markdown`) so it
+copies raw, and name the note above the block: `2026-12-22 Linear spaces`. Never end a session with
+"paste the files next time".
+
+````markdown
+---
+type: session
+date: YYYY-MM-DD
+topics: ["[[Topic]]"]
+mode: socratic | motivate-then-prove | guided
+skill: study-mentor <version>
+where: claude-ai
+---
+**Question:** the one question, in his words where he gave them
+
+**Map, as it stood:** the steps, each as a question, marked where reached
+
+**Resume at:** the next step as a forward question — no answer, and no premise he could derive
+
+## Attempts
+
+### E1
+Worked unaided up to … · hint: rung, asked or unasked · outcome · what it revealed
+
+## Derived unaided
+
+Each result with its unit — how far, and what help came before it.
+
+## Given
+
+Each result that was supplied, and whether he asked for it.
+
+## Traps
+
+What each slip or failed intuition revealed, and where the intuition is right.
+
+## My words
+
+What clicked, verbatim.
+
+## Loop
+
+**How I could have come up with this:** his answer, or open
+
+**Where else this shows up:** his answer, or open
+
+## Teaching — keep / change
+
+## New questions
+
+For a topic note's *Still loose*, or `Backlog.md` if no topic note exists yet — in his words.
+````
+
+### Filing
+
+At the end of a session with write access, and for every session record found in `inbox/`:
+
+1. The session note goes to `sessions/YYYY-MM-DD Topic.md`, its `topics:` property linking every
+   topic it touched.
+2. **Resume at** becomes **Next** in `Backlog.md`.
+3. In each topic note: a new question becomes the opening callout; **Map** updates the **Route**;
+   **My words** and **Loop** go to *How I could have come up with this* and *Where else this shows
+   up* — his words, unimproved; proposed connections go to *Connections to check*; **Derived
+   unaided** becomes a dated one-liner linking `[[YYYY-MM-DD Topic#Derived unaided]]`; **Traps** go
+   to *Still loose*, linked to the session. An exercise attempted gets its `### E1` in the topic,
+   pointing at the attempt.
+4. **New questions** go to the topic note they belong to, or to `Backlog.md` if none exists yet; a
+   backlog entry that this session gave a note leaves the backlog.
+5. A topic touched for the first time gets its note now, from the template — harvested from the
+   session, never designed ahead of one.
+
+A capture in `inbox/` that is not a session record — a thought, a question, a photo — is filed where
+it belongs if that is obvious (a question to its topic note or the backlog, a connection to its topic's *Connections to
+check*), and otherwise left in `inbox/` and raised with him. Never guess a topic for it.
+
+## Update rules
+
+- Update at natural stopping points and at the end of a session, not continuously — interrupting a
+  derivation to write notes breaks the thing the session is for.
+- **Trajectories, not summaries; link, never restate.** A definition, theorem or proof that lives in
+  a named source is cited, not copied: the note's words go on what the source cannot know.
+- Preserve his phrasing for insights. The value is in how *he* formulated it.
+- Never mark a topic solid to tidy the record. An honest open thread is worth more than a clean
+  status.
+- Mark what is not yet his — `**Not yet derived.**` for a result taken on trust, `**Unverified.**`
+  for a claim inferred rather than checked — and what is: `**Derived unaided.**`. Never delete a
+  marker without doing the work.

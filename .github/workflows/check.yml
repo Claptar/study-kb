@@ -1,0 +1,61 @@
+name: Check
+
+# Each skill's frontmatter must be what claude.ai accepts, on every push and pull request: a skill
+# that fails here would be refused by the claude.ai plugin install, and only there.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      # Each skill's frontmatter must parse as YAML and carry what claude.ai validates: a `name`
+      # equal to its folder and a `description` of at most 1024 characters. A `: ` inside an
+      # unquoted description reads as a second key. 26-326 shipped three such skills, and only
+      # the claude.ai publish caught it.
+      - name: Check skill frontmatter
+        run: |
+          uv run --no-project --with pyyaml python - <<'EOF'
+          import pathlib, sys, yaml
+
+          problems = []
+          skills = sorted(pathlib.Path("plugins/study-kb/skills").glob("*/SKILL.md"))
+          if not skills:
+              problems.append("no plugins/study-kb/skills/*/SKILL.md found")
+          for path in skills:
+              text = path.read_text(encoding="utf-8")
+              head, sep, _ = text.removeprefix("---\n").partition("\n---\n")
+              if not text.startswith("---\n") or not sep:
+                  problems.append(f"{path}: no frontmatter between --- lines")
+                  continue
+              try:
+                  meta = yaml.safe_load(head)
+              except yaml.YAMLError as err:
+                  problems.append(f"{path}: frontmatter is not valid YAML: {' '.join(str(err).split())}")
+                  continue
+              if not isinstance(meta, dict):
+                  problems.append(f"{path}: frontmatter is not a mapping")
+                  continue
+              if meta.get("name") != path.parent.name:
+                  problems.append(f"{path}: name is {meta.get('name')!r}, not the folder name {path.parent.name!r}")
+              description = meta.get("description")
+              if not isinstance(description, str) or not description.strip():
+                  problems.append(f"{path}: description is missing or not text")
+              elif len(description) > 1024:
+                  problems.append(f"{path}: description is {len(description)} characters, over 1024")
+          for problem in problems:
+              print(f"::error::{problem}")
+          print(f"checked {len(skills)} skills, {len(problems)} problems")
+          sys.exit(1 if problems else 0)
+          EOF

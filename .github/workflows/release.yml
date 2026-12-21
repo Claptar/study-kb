@@ -1,0 +1,151 @@
+name: Release
+
+# A merge to main cuts a release: a tag at the merge commit, with the release
+# notes for that version taken from CHANGELOG.md and attached to it.
+#
+# The version comes from plugins/study-kb/.claude-plugin/plugin.json and is the release date,
+# YY-DDD, or YY-DDD.N for a later release the same day (see AGENTS.md § Git). The
+# tag is the version itself, with no `v`. The job stops if that tag already
+# exists, so the release fires on the merges that set a new version and stays
+# quiet on the ones that don't.
+#
+# To release on *every* merge instead, derive the version from the date here
+# (`date -u +%y-%j`, plus the next free .N) rather than reading plugin.json; the
+# rest of the job is unchanged.
+
+# Only pushes that touch the plugin or the release notes run it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - ".claude-plugin/**"
+      - "CHANGELOG.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: v
+        run: |
+          version=$(jq -r .version plugins/study-kb/.claude-plugin/plugin.json)
+          if [ -z "$version" ] || [ "$version" = "null" ]; then
+            echo "::error::no version in plugins/study-kb/.claude-plugin/plugin.json"
+            exit 1
+          fi
+          echo "version=$version"     >> "$GITHUB_OUTPUT"
+          echo "tag=$version"         >> "$GITHUB_OUTPUT"
+
+      - name: Skip if this version is already released
+        id: check
+        run: |
+          if git rev-parse -q --verify "refs/tags/${{ steps.v.outputs.tag }}" >/dev/null; then
+            echo "${{ steps.v.outputs.tag }} exists — nothing to release."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Checked only for a version about to be released, so a merge that leaves an
+      # already-tagged version alone stays quiet whatever its shape. The day must
+      # round-trip through a real date: 26-000, 26-367 and 26-366 (2026 is not a
+      # leap year) are typos, and a tag is permanent.
+      - name: Check the version is a date
+        if: steps.check.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from datetime import datetime
+          v = os.environ["VERSION"]
+          m = re.fullmatch(r"(\d{2}-\d{3})(\.[1-9]\d*)?", v)
+          try:
+              ok = bool(m) and datetime.strptime(m[1], "%y-%j").strftime("%y-%j") == m[1]
+          except ValueError:
+              ok = False
+          if not ok:
+              print(f"::error::version {v} is not YY-DDD or YY-DDD.N for a real date (date +%y-%j)")
+              sys.exit(1)
+          PY
+
+      # study-mentor names its version in every session record, which is the only way a stale copy
+      # on claude.ai becomes visible. That line is a second copy of the version, so it must match.
+      - name: Check study-mentor names the same version
+        if: steps.check.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          line=$(grep -m1 -E '^\*\*Version:\*\* ' plugins/study-kb/skills/study-mentor/SKILL.md || true)
+          named=$(printf '%s' "$line" | sed -E 's/^\*\*Version:\*\* ([^ ]+).*/\1/')
+          if [ "$named" != "$VERSION" ]; then
+            echo "::error::study-mentor SKILL.md says Version: '${named}', plugin.json says ${VERSION}"
+            exit 1
+          fi
+
+      # The notes are the CHANGELOG section for this version: everything between
+      # its heading and the next one. The heading must be the version exactly,
+      # alone or followed by a space, so 26-280 never matches `## 26-280.1`. A
+      # release with no section is a mistake, so fail rather than publish an
+      # empty one.
+      - name: Extract release notes
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          awk -v v="## ${{ steps.v.outputs.version }}" '
+            $0 == v || index($0, v " ") == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > RELEASE_NOTES.md
+          if [ ! -s RELEASE_NOTES.md ]; then
+            echo "::error::CHANGELOG.md has no section for ${{ steps.v.outputs.version }}"
+            exit 1
+          fi
+          cat RELEASE_NOTES.md
+
+      # One zip per skill, for uploading to claude.ai by hand when the plugin route is not used.
+      # Each holds the whole folder, `<skill>/SKILL.md` with its references/ and scripts/: a copy
+      # of SKILL.md alone is what ran stale before. Built before the tag, so a failure here leaves
+      # no half-made release behind.
+      - name: Zip each skill
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          out="$RUNNER_TEMP/skill-zips"
+          mkdir -p "$out"
+          cd plugins/study-kb/skills
+          for dir in */; do
+            name="${dir%/}"
+            zip -qr "$out/${name}-${{ steps.v.outputs.version }}.zip" "$name" -x '*/__pycache__/*'
+          done
+          ls -l "$out"
+
+      - name: Create annotated tag
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.v.outputs.tag }}" -F RELEASE_NOTES.md
+          git push origin "${{ steps.v.outputs.tag }}"
+
+      - name: Publish release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" \
+            --title "${{ steps.v.outputs.tag }}" \
+            --notes-file RELEASE_NOTES.md \
+            --verify-tag \
+            "$RUNNER_TEMP"/skill-zips/*.zip

@@ -1,0 +1,14 @@
+{
+  "name": "claptar-study",
+  "owner": {
+    "name": "Claptar",
+    "url": "https://github.com/Claptar"
+  },
+  "plugins": [
+    {
+      "name": "study-kb",
+      "source": "./plugins/study-kb",
+      "description": "A study mentor and two material adapters for a personal maths and computational-biology knowledge base."
+    }
+  ]
+}

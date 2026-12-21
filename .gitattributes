@@ -1,0 +1,11 @@
+# The vault is edited on Windows (autocrlf), on a phone and by cloud agents. Store and check out LF
+# everywhere, so a note never differs only in line endings between devices.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.zip binary
