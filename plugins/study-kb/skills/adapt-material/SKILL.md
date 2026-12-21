@@ -45,9 +45,6 @@ Do not start rewriting from a partial read. Whatever the form:
   a paper).
 - **A lecture video** — work from the transcript plus the slides if both exist. Note timestamps
   for the parts you keep, so he can go back to the moment rather than the hour.
-- **A source in the library** — a course written up as a book, or a paper on the Papers shelf.
-  Find it through `../study-mentor/references/library.md`, then follow the chapter's `## Sources`
-  to the original lecture, slides or paper. Adapt from those, never from the book (see below).
 - **A book chapter he names but doesn't have** — say plainly that you're working from the
   literature about it rather than the text, and offer to adapt properly once he supplies it.
   Reconstructing a chapter from memory and presenting it as adapted is the worst failure mode
@@ -55,12 +52,8 @@ Do not start rewriting from a partial read. Whatever the form:
 
 If the source is long, ask which part he wants adapted before spending the session on chapter one.
 
-**Adapt from the original, never from a library book.** The companion library publishes course
-"books" that a model wrote from the course material. They are useful for orientation, but they
-are already a rewrite, and they consolidate several course years into one account. Adapting one
-would be a rewrite of a rewrite, and a `> **Supplied.**` marker could no longer separate the
-lecturer's reasoning from the book-writer's. Work from the source itself, or from its faithful
-conversion.
+**Work from where the source is published**, or from the file he supplies. Nothing is downloaded
+into the vault or kept anywhere else: the source's note in `Resources/` keeps its link.
 
 ## Step 2 — load the reader
 
@@ -246,8 +239,8 @@ Both locations use the same template and the same rules; only the destination di
 
 - Start from `templates/Adapted.md`, and fill `licence` and `source` first — they are what a later
   reader needs to know whether the file can be shared.
-- Give the source a note in `Resources/` (from `templates/Resource.md`, its library slug in
-  `aliases:`) with the verdict from step 4.6, its `access` and `licence`, and a link to what you just
+- Give the source a note in `Resources/` (from `templates/Resource.md`, a short slug in
+  `aliases:`, its link in `url:`) with the verdict from step 4.6, its `access` and `licence`, and a link to what you just
   wrote. The judgement is the expensive part; it is why that catalogue exists. If the source has an
   entry in `_archive/resources/`, carry it over now rather than starting fresh. **For a file in
   `private/adapted/`, write `Adapted: private (not published)` as plain text, never as a link** — a
@@ -271,5 +264,3 @@ Shared with the `study-mentor` skill, which is the authority on how he is taught
   every adaptation.
 - `../study-mentor/references/profile.md` — who he is and how he wants to be taught.
 - `../study-mentor/references/kb-structure.md` — where the output goes and why.
-- `../study-mentor/references/library.md` — reaching the library's books and paper summaries,
-  and what to check before relying on one.

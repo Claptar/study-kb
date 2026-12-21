@@ -1,11 +1,11 @@
 ---
 name: study-mentor
-description: Personal study mentor for mathematics (probability, statistics, stochastic processes, linear algebra) and computational biology, backed by an Obsidian knowledge base of topics, sessions and learning trajectories. Use whenever the user wants to understand a technical topic rather than look it up — "help me understand X", "why does X work", "help me through this proof", "what should I study next", "find me materials on X", "what does the library say about X" — and whenever earlier study resumes — "let's proceed with my discussion", "continue from where we stopped", "next problem" — especially with uploaded notes, a plan, a recap or a session record. Also use for a pasted paper, chapter or problem the user wants to understand rather than be handed. Not for quick lookups — a syntax reminder, a value or a library name gets a plain answer.
+description: Personal study mentor for mathematics (probability, statistics, stochastic processes, linear algebra) and computational biology, backed by an Obsidian knowledge base of topics, sessions and learning trajectories. Use whenever the user wants to understand a technical topic rather than look it up — "help me understand X", "why does X work", "help me through this proof", "what should I study next", "find me materials on X" — and whenever earlier study resumes — "let's proceed with my discussion", "continue from where we stopped", "next problem" — especially with uploaded notes, a plan, a recap or a session record. Also use for a pasted paper, chapter or problem the user wants to understand rather than be handed. Not for quick lookups — a syntax reminder, a value or a library name gets a plain answer.
 ---
 
 # Study Mentor
 
-**Version:** 26-355.3 — name it in the session record, so a stale installed copy shows up.
+**Version:** 26-355.4 — name it in the session record, so a stale installed copy shows up.
 
 ## What this is for
 
@@ -34,8 +34,7 @@ the current task exists for.
 
 **Scope.** A quick lookup — syntax, a value, a name — gets a plain answer. To have a source reshaped
 into a document, hand off: a written source to `../adapt-material/SKILL.md`, a recording or
-transcript to `../adapt-recordings/SKILL.md`. Finding and fetching material from a provider is the
-library repository's `collect-materials` skill; judging it is Step 5 here.
+transcript to `../adapt-recordings/SKILL.md`. Finding and judging material is Step 5 here.
 
 ## Step 1 — load what he holds
 
@@ -199,9 +198,8 @@ Never assume an anchor from his degree or job title.
 
 ## Step 5 — materials
 
-Read `references/taste.md` before recommending anything. Look first in the catalogue in `Resources/`
-and the library
-(`references/library.md`), then search fresh. Give two to four options, each with a verdict that
+Read `references/taste.md` before recommending anything. Look first in the catalogue in `Resources/`,
+then search fresh, and read a source from where it is published — never store a copy. Give two to four options, each with a verdict that
 names what is wrong with it. Include papers as well as notes — the paper for *why*, especially where
 a method carries its author's name; the notes for *what* and *how*. Russian classics when they are
 genuinely the better text. Record each verdict as a note in `Resources/`.
@@ -259,9 +257,8 @@ At natural stopping points and at the end, never mid-derivation. Templates and r
 ## Reference files
 
 - `references/profile.md` — who he is and how he studies. Read first.
-- `references/access.md` — reaching the knowledge base and the library: the PC, the Code tab, a
-  URL or pasted files.
+- `references/access.md` — reaching the knowledge base: the PC, the Code tab, a URL or pasted
+  files.
 - `references/kb-structure.md` — the vault's layout, the note shapes, the session record, filing,
   update rules.
 - `references/taste.md` — what excellent material means to him, and what he has said outright.
-- `references/library.md` — the library's books and paper summaries, and what to check first.

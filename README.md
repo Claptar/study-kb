@@ -10,8 +10,6 @@ The criterion they serve, in his words: *I can say that I understand something o
 | `adapt-material` | a chapter, lecture notes, a paper | a document rewritten motivation-first, proofs turned into exercises with hints |
 | `adapt-recordings` | a lecture recording or transcript | the same, with spoken maths reconstructed and every reconstruction marked |
 
-Finding and converting sources is the companion `study-library` plugin in [knowledge-base-library](https://github.com/Claptar/knowledge-base-library).
-
 ## Install
 
 **Once, on claude.ai** — the route to use. *Customize → Plugins → Add → Add marketplace*, enter `Claptar/study-kb`, then install `study-kb`. A plugin on the account reaches claude.ai chats, Claude Code on any machine signed in to it, and Code-tab cloud sessions, so this is the only copy to keep current.
@@ -33,7 +31,7 @@ Keep exactly one installed copy. A stale one runs old rules wherever it triggers
 .claude-plugin/marketplace.json        the marketplace: one plugin, study-kb
 plugins/study-kb/.claude-plugin/       the plugin manifest, with the version
 plugins/study-kb/skills/               the three skills
-  study-mentor/references/             profile, taste, the vault's structure, access, the library
+  study-mentor/references/             profile, taste, the vault's structure, access
 CHANGELOG.md                           one section per release
 ```
 

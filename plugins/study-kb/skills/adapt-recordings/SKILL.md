@@ -23,9 +23,10 @@ reconstruction gets marked. See step 3.
 
 ## Step 1 — find what exists, and check the licence
 
-Recordings live in the companion library repository's `sources/<course>/`, as `.srt` or `.vtt`
-files alongside the PDFs. They are not in this repository. The course's note in `Resources/` (or,
-not yet carried over, its entry in `_archive/resources/`) says which courses have them and how many.
+Captions come from where the course publishes them — MIT OCW, for one, publishes caption files
+beside its videos — or from a file he hands over. Nothing is downloaded into the vault. The
+course's note in `Resources/` (or, not yet carried over, its entry in `_archive/resources/`) links
+the course and says what it offers.
 
 **Licence first, using the table in `adapt-material` step 6.** MIT OCW is CC BY-NC-SA, so these
 adaptations are publishable in `Adapted/` with attribution and the same licence. Treat a
