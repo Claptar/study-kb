@@ -22,6 +22,7 @@ them renames that heading to the version and date, and the release job publishes
 - **Breaking.** The markers — `**Derived unaided.**`, `**Not yet derived.**`, `**Unverified.**` — live in session notes only. A topic note no longer has a *Derived unaided* section; a result taken on trust is listed in its *Still loose*. Session notes are a dated record and are not revised.
 - `Backlog.md` has a heading per subject under **Next**, each entry ending with its subject's tag.
 - The vault gains `Reference/`, which explains note types, statuses and markers to readers; filing a session never changes it.
+
 ## 26-355.1 — 2026-12-21
 
 **Breaking.** The plugin has its own repository, this one, and the knowledge base it serves
