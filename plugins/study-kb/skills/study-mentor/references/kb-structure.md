@@ -38,10 +38,11 @@ Knowledge base/     topic notes, a folder per subject with an index.md as its pa
 Sessions/           one note per session, "YYYY-MM-DD Topic": his private record (unpublished)
 Resources/          one note per book, course or paper: verdict, licence, access
 Plans/              learning plans — designed in advance, never evidence
+Discussions/        questions with no settled answer: the positions, and where he stands, dated
 Adapted/            someone else's material rewritten, where the licence allows publishing
 inbox/              not yet filed: phone captures, pasted session records      (unpublished)
 private/            synced, never published; private/adapted/ among it          (unpublished)
-templates/          Topic, Session, Resource, Plan, Adapted                     (unpublished)
+templates/          Topic, Session, Resource, Plan, Adapted, Discussion         (unpublished)
 attachments/        images
 _archive/           the knowledge base before the restart, verbatim             (unpublished)
 .claude/skills/     write-topic, the vault's own skill for topic notes          (unpublished)
@@ -96,7 +97,9 @@ copy.
 
 There is no question index. A question lives where it belongs: the question that forces a topic
 opens its note; an open one within a topic goes in its *Still loose*, and one whose answer is known
-becomes an exercise; a suspected link to another topic goes in *Connections to check*. **Never
+becomes an exercise; a suspected link to another topic goes in *Connections to check*; one with **no
+settled answer** — more than one defensible answer, from him or the field — gets a note in
+`Discussions/` (below). **Never
 attach a question to the nearest topic note for convenience**: a wrong attachment implies a
 connection nobody checked.
 
@@ -117,7 +120,7 @@ session.
 
 ### Reference/
 
-For readers: what a topic note, a session note and a plan are, what each status means, and what the
+For readers: what a topic note, a session note, a plan and a discussion are, what each status means, and what the
 markers say. It restates the conventions for people, so it changes when a convention
 does, and never as part of filing a session.
 
@@ -184,6 +187,16 @@ each node carrying the question that would force the concept. It inverts every o
   one. The plan from before the restart is `_archive/path.md`, material like the rest.
 - **Delete nodes that turn out wrong**, and say so in the session note. That is the plan working.
 
+### Discussions/ — `templates/Discussion.md`
+
+One note per question he is troubled by that has **no settled answer**: not from him, and sometimes not from anyone. It is not a gap in what he knows — that is a topic note's *Still loose*, or `Backlog.md` — but a question on which more than one answer can be defended, such as which construction of a linear space he holds. When it is unclear which kind a question is, ask him; never guess. Named by the question, in sentence case: `Where linear structure comes from.md`.
+
+- **The sections.** The question in his words, in a `> [!question]` callout, and a line or two linking the topics it comes from; **Why it bothers me** — what raised it and what depends on the answer; **Positions**, one `###` subsection each — what it says, what pulls toward it, the examples that support or break it, and **who holds it**: him, a book, a field, or an AI assistant, said plainly; **What would settle it** — an argument, an example, a source, a later topic, or "nothing yet"; **Where I stand**.
+- **Where I stand holds only his words**: dated entries, newest last, verbatim and with his OK. Never edited afterwards: a change of mind is a new entry, and so is a settlement — the last entry says it is settled and how, and the note stays, because the route to the answer is the part worth keeping.
+- **Set out the positions fairly, and never take one for him.** A position an agent proposed is labelled as an agent's; a position is his only if he stated it. Nothing in the note tells him where he stands.
+- **Properties**: `type: discussion`, `created`. **No `status`, no markers, never evidence** — a stance is not a result, and taking one is not holding the topic.
+- **Linked from the topic notes it comes from**, in their *Still loose*, so a reader of the topic finds the open argument. A discussion never links a session note.
+
 ### Resources/ — `templates/Resource.md`
 
 One note per book, course or paper, named by its title. Every entry carries a **verdict** —
@@ -212,6 +225,7 @@ Someone else's material — a chapter, lecture notes, a paper — rewritten moti
 | --- | --- | --- |
 | `Knowledge base/` | each topic as his route, written for a reader, with his own connections and answer in its sections | a session; `status: solid` needs *How I could have come up with this* in his words |
 | `Sessions/` | the **record** of what he did: attempts, what he derived unaided, what was given | a session |
+| `Discussions/` | questions with **no settled answer**; only *Where I stand* is his | his words, dated — a stance, never evidence |
 | `Adapted/` | **someone else's material**, rewritten motivation-first | a source going through `adapt-material` |
 
 **An explanation is not evidence of understanding.** A clean one can be produced without his deriving anything, and the body of a topic note is usually written with an agent's help. What he holds is what his own sections and his session notes show.
@@ -279,6 +293,10 @@ What clicked, verbatim.
 ## New questions
 
 For a topic note's *Still loose*, or under its subject in `Backlog.md` if no topic note exists yet — in his words.
+
+## Discussions
+
+Only if the session raised or moved a question with no settled answer; otherwise leave the heading out. One `###` per question, named as its note in `Discussions/` (new or existing): the question in his words, any new position and who holds it, what would settle it if that came up, and **Where I stand**, dated, verbatim — only what he said and agreed to record.
 ````
 
 ### Filing
@@ -297,7 +315,10 @@ At the end of a session with write access, and for every session record found in
    links to it. A draft the session worked through with him leaves `draft`.
 4. **New questions** go to the topic note they belong to — *Still loose* if the answer is unknown, an
    exercise if it is known — or under their subject in `Backlog.md` if none exists yet; a backlog
-   entry that this session gave a note leaves the backlog.
+   entry that this session gave a note leaves the backlog. Each entry under **Discussions** goes to
+   its note in `Discussions/`, made from the template if it is new: positions added under
+   *Positions*, his stance appended to *Where I stand* as a new dated entry, earlier entries left
+   as they are; each topic note it comes from links it from *Still loose*.
 5. A topic touched for the first time gets its note now, in its subject's folder, with
    `write-topic` — harvested from the session, never designed ahead of one.
 6. **Teaching — keep / change**: an item about how a topic note is written goes, in his words, to
@@ -306,7 +327,7 @@ At the end of a session with write access, and for every session record found in
    § *What he has said outright*. Feedback left in a session note and nowhere else changes nothing.
 
 A capture in `inbox/` that is not a session record — a thought, a question, a photo — is filed where
-it belongs if that is obvious (a question to its topic note or the backlog, a connection to its topic's *Connections to
+it belongs if that is obvious (a question to its topic note or the backlog, an unsettled one to its discussion, a connection to its topic's *Connections to
 check*), and otherwise left in `inbox/` and raised with him. Never guess a topic for it.
 
 ## Update rules

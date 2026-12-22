@@ -16,6 +16,13 @@ with **Breaking.**
 Entries accumulate under **Unreleased** as the work happens on a branch. The change that releases
 them renames that heading to the version and date, and the release job publishes the section as-is.
 
+## 26-356.1 — 2026-12-22
+
+- A new kind of note, the **discussion**: `Discussions/` (published) holds one note per question he is troubled by that has no settled answer, from him or the field — not a gap in what he knows, which stays in a topic note's *Still loose* or `Backlog.md`. Its shape mirrors the vault's `templates/Discussion.md`: the question in his words, *Why it bothers me*, *Positions* (each saying who holds it — him, a book, a field or an AI assistant), *What would settle it*, and *Where I stand*, which holds only his words, dated, newest last, never edited afterwards. `type: discussion` and `created`; no status, never evidence. A topic note links to it from *Still loose*.
+- `study-mentor` routes a question with no settled answer to `Discussions/`, asks him when it is unclear which kind a question is, sets out the positions without taking one for him, and reads the discussions a subject's topic notes link when a session starts.
+- The session record gains an optional **Discussions** section, and filing carries it into the note: new positions added, his stance appended as a new dated entry.
+- "A note from a discussion" in `study-mentor` now reads "from a conversation", so the word means only the note.
+
 ## 26-356 — 2026-12-22
 
 - **Breaking.** A topic note is his route through the topic, written for a reader who arrives cold from one link, and its shape belongs to the vault's own `write-topic` skill (`.claude/skills/write-topic/`), which Claude Code loads on the PC and in the Code tab. `kb-structure.md` keeps only what every session needs: the sections, that a topic note states what its route needs and goes beyond any book, and what in it is his. A claude.ai chat writes no topic note; its session record is filed later, where `write-topic` is loaded.
