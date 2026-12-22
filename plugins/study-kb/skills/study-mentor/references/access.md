@@ -22,8 +22,10 @@ meanwhile, so the pull request merges cleanly.
 site instead. **`https://claptar.github.io/knowledge-base/llms.txt`** lists every published note
 with its question, its status and a link to its markdown source under `/raw/`, for example
 `…/knowledge-base/raw/Backlog.md`; `…/static/contentIndex.json` holds the full text of every page.
-`inbox/`, `private/` and `_archive/` are not published, so the archive from before the restart is out
-of reach this way — ask him to paste what is needed. A GitHub connector that can read the private
+`inbox/`, `private/`, `Sessions/` and `_archive/` are not published. So his session notes are out of
+reach this way, and with them every `**Derived unaided.**` entry: what he holds shows only in the
+topic notes' own sections, in his words — ask before building on anything else. The archive from
+before the restart is out of reach too — ask him to paste what is needed. A GitHub connector that can read the private
 repository reaches all of it, but read-only. Either way the session ends with the session record
 from `kb-structure.md`, and you say plainly that nothing was saved.
 
