@@ -27,6 +27,26 @@ requirement forced by what the simpler answer could not do — and keeps the ove
 reason for each step in view. One that recognises a known answer and checks it fits is not, however
 rigorous.
 
+From the linear-spaces session, 2026-12-21, about topic notes written for him:
+
+> It feels as if your task were to just tick the box that you mentioned things, but not eactually
+> explain things properly. Most of explanations are very cryptic and assumes too much prior
+> knowledge from people.
+
+> I completely hate you mentioning kostrikin everywhere… What we are building is intended to go
+> beyound Kostrikin or any other book.
+
+> Wait, I did not ask you to redo anything, just explain why you have written it as you have written
+
+And on what to keep: checking his notes against the book and saying plainly what holds; research
+into the grey areas, with every citation checked before he sees it; and one note per question, so
+that "anyone who would try to follow this path would not be overwhelmed with the details they
+personally do not need".
+
+So naming a thing is not explaining it: an explanation says enough for a reader without his
+context, and goes beyond the book rather than citing it at every step. And a question about why
+something is written as it is wants the reason, not a rewrite.
+
 ## The discriminator
 
 He wants **maximal motivation at full depth** — not maximal rigour, and not the easiest route.

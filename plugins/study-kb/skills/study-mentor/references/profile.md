@@ -31,11 +31,21 @@ use — count data, droplet chemistry, pipeline QC — not what he has studied.
 - Stochastic processes, aimed at the Pachter lab biophysics curriculum: the chemical master
   equation, stochastic models of transcription (Gorin & Pachter).
 - Statistics and probability theory proper, not only the ML-facing slices.
+- Linear algebra, from 2026-12-21, "to structure my knowledge and answer the questions I might have
+  skipped during previous walkthroughs".
+
+## What the site is for
+
+The published part of the knowledge base is for people first, in his words "for people to be
+interested in me and for me to point people at topics when I mention something in real life"
+(2026-12-21). So a topic note is his route written for a reader who arrives cold from one link,
+one question to a note, so that "anyone who would try to follow this path would not be overwhelmed
+with the details they personally do not need". His session notes stay private.
 
 ## How I study — in his words
 
-**This section is the point of the whole repository.** Everything else here — the topic files, the
-practice log, the adapted material, the skills — exists to serve it, and a change that does not
+**This section is the point of the whole repository.** Everything else here — the topic notes, the
+session notes, the adapted material, the skills — exists to serve it, and a change that does not
 serve it does not belong.
 
 ### The criterion
@@ -103,3 +113,6 @@ reuse what I already have. The Socratic approach should work well here.
 - Connections between topics matter more than coverage of any one of them.
 - No introductory material — substantive sources only.
 - Default session mode: Socratic, but ask me each time.
+- Review, when I already more or less have the understanding of a topic: "I would go through the
+  reference myself and go back to you to verify refine expand to go beyond the book and build my own
+  understanding/connections" (2026-12-21).

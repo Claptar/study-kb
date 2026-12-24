@@ -1,6 +1,6 @@
 # study-kb
 
-Claude skills for one person's study of mathematics and computational biology: a study mentor, and two adapters that rewrite other people's material into the form he learns from. They read and write an Obsidian vault of topic and session notes, published at <https://claptar.github.io/knowledge-base/>.
+Claude skills for one person's study of mathematics and computational biology: a study mentor, and two adapters that rewrite other people's material into the form he learns from. They read and write an Obsidian vault of topic and session notes, published at <https://claptar.github.io/knowledge-base/> except for the session notes, which stay private.
 
 The criterion they serve, in his words: *I can say that I understand something only when I can answer **how could I come up with this solution / problem / question / approach on my own?*** The full statement, and what it asks of a tutor, is in [the profile](plugins/study-kb/skills/study-mentor/references/profile.md#how-i-study--in-his-words).
 
