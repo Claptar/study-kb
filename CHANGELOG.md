@@ -16,14 +16,7 @@ with **Breaking.**
 Entries accumulate under **Unreleased** as the work happens on a branch. The change that releases
 them renames that heading to the version and date, and the release job publishes the section as-is.
 
-## 26-356.1 — 2026-12-22
-
-- A new kind of note, the **discussion**: `Discussions/` (published) holds one note per question he is troubled by that has no settled answer, from him or the field — not a gap in what he knows, which stays in a topic note's *Still loose* or `Backlog.md`. Its shape mirrors the vault's `templates/Discussion.md`: the question in his words, *Why it bothers me*, *Positions* (each saying who holds it — him, a book, a field or an AI assistant), *What would settle it*, and *Where I stand*, which holds only his words, dated, newest last, never edited afterwards. `type: discussion` and `created`; no status, never evidence. A topic note links to it from *Still loose*.
-- `study-mentor` routes a question with no settled answer to `Discussions/`, asks him when it is unclear which kind a question is, sets out the positions without taking one for him, and reads the discussions a subject's topic notes link when a session starts.
-- The session record gains an optional **Discussions** section, and filing carries it into the note: new positions added, his stance appended as a new dated entry.
-- "A note from a discussion" in `study-mentor` now reads "from a conversation", so the word means only the note.
-
-## 26-356 — 2026-12-22
+## 26-358 — 2026-12-24
 
 - **Breaking.** A topic note is his route through the topic, written for a reader who arrives cold from one link, and its shape belongs to the vault's own `write-topic` skill (`.claude/skills/write-topic/`), which Claude Code loads on the PC and in the Code tab. `kb-structure.md` keeps only what every session needs: the sections, that a topic note states what its route needs and goes beyond any book, and what in it is his. A claude.ai chat writes no topic note; its session record is filed later, where `write-topic` is loaded.
 - **Breaking.** His sessions are private. `Sessions/` is unpublished, and a topic note never links a session note or reports his progress: no markers, no attempt status. Filing writes a session's traps into the step of the route they belong to, for a reader; *Given*, the attempts and the markers stay in the session note. By URL the session notes are out of reach, so what he holds shows only in the topic notes' own sections (`access.md`).
@@ -34,6 +27,10 @@ them renames that heading to the version and date, and the release job publishes
 - `study-mentor` asks the closing question on his own phrasing: when something he says reads as an answer to *how could I have come up with this?*, it says so then and asks whether to record it.
 - Filing gains a step 6: each *Teaching — keep / change* item goes to `write-topic`'s *Feedback log*, or is proposed as a change to these skills; feedback left only in a session note changes nothing. A new question whose answer is known becomes an exercise.
 - The profile gains linear algebra as a current direction, what the site is for, and review mode, in his words. `taste.md` gains what he said on 2026-12-21 about notes that name things without explaining them, a book named everywhere, and a rewrite given when he asked why.
+- A new kind of note, the **discussion**: `Discussions/` (published) holds one note per question he is troubled by that has no settled answer, from him or the field — not a gap in what he knows, which stays in a topic note's *Still loose* or `Backlog.md`. Its shape mirrors the vault's `templates/Discussion.md`: the question in his words, *Why it bothers me*, *Positions* (each saying who holds it — him, a book, a field or an AI assistant), *What would settle it*, and *Where I stand*, which holds only his words, dated, newest last, never edited afterwards. `type: discussion` and `created`; no status, never evidence. A topic note links to it from *Still loose*.
+- `study-mentor` routes a question with no settled answer to `Discussions/`, asks him when it is unclear which kind a question is, sets out the positions without taking one for him, and reads the discussions a subject's topic notes link when a session starts.
+- The session record gains an optional **Discussions** section, and filing carries it into the note: new positions added, his stance appended as a new dated entry.
+- "A note from a discussion" in `study-mentor` now reads "from a conversation", so the word means only the note.
 
 ## 26-355.4 — 2026-12-21
 

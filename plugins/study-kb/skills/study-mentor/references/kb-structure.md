@@ -142,7 +142,7 @@ What every session needs to know without opening it:
 One note per session, named `YYYY-MM-DD Topic`, holding the whole session record. It is **private**:
 kept in the vault, off the site, and linked from no topic note. Its `topics:` property links every
 topic note it touched. `mode:` is `socratic`, `motivate-then-prove`, `guided` or `review`. `skill:`
-names the skill and version that ran (`study-mentor 26-356`), which is how a stale installed copy
+names the skill and version that ran (`study-mentor 26-358`), which is how a stale installed copy
 gets noticed.
 
 **Attempts** sit under headings matching the topic's exercises (`### E1`), each with: how far he
